@@ -132,7 +132,8 @@ func (r *Runner) Run(ctx context.Context, name, program string, args ...string) 
 	took := time.Since(started)
 	_ = p.Kill()
 	select {
-	case <-done:
+	case err := <-done:
+		clog.Log.Debugf("%s stopped: %v", name, err)
 	case <-time.After(grace):
 		r.stick(name, started, done)
 	}
@@ -158,7 +159,9 @@ func (r *Runner) stick(name string, started time.Time, done <-chan error) {
 	clog.Log.Warnf("%s did not end when killed, which is ZFS stuck; nothing more is run until it ends", name)
 
 	go func() {
-		<-done
+		if err := <-done; err != nil {
+			clog.Log.Debugf("%s ended with %v", name, err)
+		}
 
 		r.mu.Lock()
 		r.stuck, r.stuckSince = "", time.Time{}
