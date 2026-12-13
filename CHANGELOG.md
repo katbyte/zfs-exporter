@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **The licence is now AGPL-3.0.** Anyone who runs a changed copy for others over a network must share their changes.
+
 ## 0.1.2 (2026-10-20)
 
 - **Updated the library it colours its log with, and the tools it is released with.** Nothing it reports has changed.

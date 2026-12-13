@@ -26,7 +26,7 @@ class ZfsExporter < Formula
   homepage "https://github.com/katbyte/zfs-exporter"
   url "https://github.com/katbyte/zfs-exporter/archive/refs/tags/${TAG}.tar.gz"
   sha256 "${SHA256}"
-  license "GPL-3.0-only"
+  license "AGPL-3.0-only"
   head "https://github.com/katbyte/zfs-exporter.git", branch: "main"
 
   depends_on "go" => :build
