@@ -26,6 +26,13 @@ brew install katbyte/tap/zfs-exporter               # Homebrew on Linux
 
 or a ready-built program from the [releases](https://github.com/katbyte/zfs-exporter/releases/latest). Linux only: it runs ZFS's own programs and reads the Linux kernel's `/sys`.
 
+Every release is signed with cosign and carries a record of how it was built. To check a download, or the image:
+
+```bash
+gh attestation verify zfs-exporter_*_linux_amd64.tar.gz --repo katbyte/zfs-exporter
+gh attestation verify oci://ghcr.io/katbyte/zfs-exporter:latest --repo katbyte/zfs-exporter
+```
+
 ## Quick start
 
 Run it on the machine the pools are on. It needs no root: ZFS lets anyone read the pools' state.

@@ -12,3 +12,4 @@ Issues and pull requests are welcome.
 - A version is tagged when a batch is worth upgrading for.
 - Breaking changes are grouped into one release, not shipped one at a time.
 - Pushing a `v*` tag publishes the Linux programs, the Docker image and the Homebrew formula.
+- The tag must be signed (`git tag -s`); the release refuses one that is not.
